@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunshine Olympic Carnival 2026</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #1A1A1A;
+            --text-color: #ffffff;
+            --primary-accent: #FF6600;
+            --secondary-accent: #333333;
+            --font-main: 'Montserrat', sans-serif;
+            
+            /* House Colors */
+            --purple-house: #800080;
+            --orange-house: #FF6600;
+            --yellow-house: #FFFFE0;
+            --green-house: #228B22;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Global Animations --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseOrange { 0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 102, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); } }
+
+        /* --- Header --- */
+        header {
+            background: rgba(26, 26, 26, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-accent);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; }
+        .logo span { color: var(--primary-accent); }
+
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 700; transition: color 0.3s; }
+        nav a:hover { color: var(--primary-accent); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(26,26,26,1)), url('https://picsum.photos/seed/sports/1920/1080') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-size: 3.5rem; text-transform: uppercase; margin-bottom: 10px; animation: fadeIn 1s ease-out; }
+        
+        .countdown-container { display: flex; gap: 20px; margin-top: 40px; }
+        .time-box { background: rgba(0,0,0,0.7); padding: 15px; border-radius: 8px; border: 1px solid var(--primary-accent); min-width: 80px; }
+        .time-box span { display: block; font-size: 2rem; font-weight: 900; color: var(--primary-accent); }
+        .time-box small { font-size: 0.8rem; text-transform: uppercase; }
+
+        .cta-btn {
+            background-color: var(--primary-accent);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 900;
+            border-radius: 50px;
+            text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary-accent); }
+
+        /* --- Sections Common --- */
+        .section-title { text-align: center; font-size: 2.5rem; margin: 60px 0 40px; text-transform: uppercase; position: relative; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: var(--primary-accent); margin: 10px auto; }
+
+        /* --- Participating Schools --- */
+        .schools-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 5%; margin-bottom: 50px; }
+        .school-badge { background: #222; padding: 15px 30px; border-radius: 5px; border-left: 4px solid var(--primary-accent); font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+
+        /* --- Houses --- */
+        .houses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding: 0 10%; margin-bottom: 80px; }
+        .house-card { background: #252525; padding: 30px; border-radius: 15px; text-align: center; transition: all 0.4s ease; cursor: pointer; border: 2px solid transparent; }
+        .house-card:hover { transform: translateY(-10px); }
+        .house-purple:hover { border-color: var(--purple-house); box-shadow: 0 0 25px var(--purple-house); }
+        .house-orange:hover { border-color: var(--orange-house); box-shadow: 0 0 25px var(--orange-house); }
+        .house-yellow:hover { border-color: var(--yellow-house); box-shadow: 0 0 25px var(--yellow-house); }
+        .house-green:hover { border-color: var(--green-house); box-shadow: 0 0 25px var(--green-house); }
+
+        /* --- Events --- */
+        .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 0 5%; margin-bottom: 80px; }
+        .event-card { background: #222; border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+        .event-card:hover { transform: scale(1.03); }
+        .event-img { height: 180px; background-color: #444; background-size: cover; background-position: center; position: relative; }
+        .event-content { padding: 20px; }
+        .overlay-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 3rem; color: white; transition: transform 0.3s; }
+        .event-card:hover .overlay-icon { transform: translate(-50%, -50%) scale(1); }
+
+        /* --- Live --- */
+        .live-section { background: #111; padding: 60px 5%; text-align: center; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+        .video-wrapper { max-width: 800px; margin: 0 auto 30px; aspect-ratio: 16/9; background: #000; border: 2px solid var(--primary-accent); display: flex; align-items: center; justify-content: center; }
+        .live-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .social-btn { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; font-weight: bold; transition: 0.3s; }
+        .yt { background: #FF0000; } .fb { background: #1877F2; } .tt { background: #000000; border: 1px solid #333; }
+
+        /* --- GAME SECTION (Distinct Style: Arcade/Dark Grid) --- */
+        .game-section {
+            padding: 80px 5%;
+            text-align: center;
+            background: #0d0d0d;
+            background-image: radial-gradient(#333 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-top: 4px solid #00ffcc; /* Cyber border */
+            margin-bottom: 0;
+        }
+        
+        .game-section .section-title {
+            color: #00ffcc;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+        .game-section .section-title::after { background: #00ffcc; }
+
+        .game-container {
+            max-width: 600px;
+            height: 400px;
+            background: rgba(0,0,0,0.8);
+            margin: 20px auto;
+            border: 2px solid #00ffcc;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+        }
+
+        .game-target {
+            width: 50px;
+            height: 50px;
+            background: #00ffcc;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+            box-shadow: 0 0 15px #00ffcc;
+            animation: pulseOrange 1s infinite;
+        }
+        
+        .game-ui {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ffcc;
+        }
+
+        /* --- WINNER SECTION (Distinct Style: Gold/Hall of Fame) --- */
+        .winner-section {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2b1d0e 100%);
+            border-top: 4px solid #ffd700;
+        }
+
+        .winner-section .section-title {
+            color: #ffd700;
+        }
+        .winner-section .section-title::after { background: #ffd700; }
+
+        .winner-display-card {
+            background: #222;
+            padding: 40px;
+            border: 2px solid #444;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: border-color 0.5s;
+        }
+
+        #winner-status {
+            font-size: 1.2rem;
+            color: #aaa;
+        }
+
+        .winner-controls {
+            background: #333;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: none;
+            border: 1px solid #ffd700;
+        }
+
+        .winner-controls.active { display: block; animation: fadeIn 0.5s; }
+
+        select {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            background: #222;
+            color: white;
+            border: 1px solid #ffd700;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* --- Modal --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; visibility: hidden; opacity: 0; transition: opacity 0.5s;
+        }
+        .modal.active { visibility: visible; opacity: 1; }
+        .modal-content { text-align: center; transform: scale(0.5); transition: transform 0.5s; color: #FFD700; }
+        .modal.active .modal-content { transform: scale(1); }
+        .modal h2 { font-size: 4rem; margin-bottom: 20px; text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+
+        /* --- Footer --- */
+        .contact-section { background: #111; padding: 60px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .contact-card h4 { color: var(--primary-accent); margin-bottom: 15px; font-size: 1.2rem; }
+        .contact-card p { margin-bottom: 10px; color: #aaa; }
+        .email-link { color: white; text-decoration: none; border-bottom: 1px dotted var(--primary-accent); }
+        footer { background: #000; text-align: center; padding: 20px; font-size: 0.9rem; color: #666; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .time-box { min-width: 60px; padding: 10px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <div class="logo">Sunshine <span>Olympics</span> '26</div>
+        <nav>
+            <ul>
+                <li><a href="#houses">Houses</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#live">Watch Live</a></li>
+                <li><a href="#game">Game</a></li>
+                <li><a href="#winner">Results</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Sunshine Olympic Carnival 2026</h1>
+        <p>Lekan Salami Sports Complex, Adamasingba, Ibadan.</p>
+        <div class="countdown-container" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+        <a href="#schedule" class="cta-btn">Explore Events</a>
+    </section>
+
+    <!-- Schools -->
+    <section class="container">
+        <h2 class="section-title">Participating Schools</h2>
+        <div class="schools-container">
+            <div class="school-badge">Sunshine High School</div>
+            <div class="school-badge">Sunshine DeGold</div>
+            <div class="school-badge">Sunshine Silver</div>
+            <div class="school-badge">Sunshine Diamond</div>
+        </div>
+    </section>
+
+    <!-- Houses -->
+    <section id="houses" class="container">
+        <h2 class="section-title">Support Your House</h2>
+        <div class="houses-grid">
+            <div class="house-card house-purple">
+                <i class="fas fa-crown fa-3x" style="color: var(--purple-house); margin-bottom:15px;"></i>
+                <h3>Royal Purple</h3>
+            </div>
+            <div class="house-card house-orange">
+                <i class="fas fa-fire fa-3x" style="color: var(--orange-house); margin-bottom:15px;"></i>
+                <h3>Safety Orange</h3>
+            </div>
+            <div class="house-card house-yellow">
+                <i class="fas fa-sun fa-3x" style="color: var(--yellow-house); margin-bottom:15px;"></i>
+                <h3>Sunbeam Yellow</h3>
+            </div>
+            <div class="house-card house-green">
+                <i class="fas fa-leaf fa-3x" style="color: var(--green-house); margin-bottom:15px;"></i>
+                <h3>Forest Green</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule">
+        <h2 class="section-title">Event Schedule</h2>
+        <div class="events-grid">
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://picsum.photos/seed/march/400/300');"><i class="fas fa-flag overlay-icon"></i></div>
+                <div class="event-content"><h3>Marchpast</h3><p>Grand opening parade.</p></div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://picsum.photos/seed/cheer/400/300');"><i class="fas fa-star overlay-icon"></i></div>
+                <div class="event-content"><h3>Cheerleading</h3><p>High-energy performances.</p></div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://picsum.photos/seed/run/400/300');"><i class="fas fa-running overlay-icon"></i></div>
+                <div class="event-content"><h3>Sprints & Relays</h3><p>100m, 200m, Medley Relays.</p></div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://picsum.photos/seed/swim/400/300');"><i class="fas fa-water overlay-icon"></i></div>
+                <div class="event-content"><h3>Swimming & High Praise</h3><p>Aquatic events and spiritual showcases.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live -->
+    <section id="live" class="live-section">
+        <h2 class="section-title">Watch Live</h2>
+        <div class="video-wrapper">
+            <p style="color: #555;">Live Stream Starts April 2, 2026</p>
+        </div>
+        <div class="live-buttons">
+            <a href="#" class="social-btn yt"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="#" class="social-btn fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" class="social-btn tt"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+    </section>
+
+    <!-- MINI GAME SECTION (Distinct Styling) -->
+    <section id="game" class="game-section">
+        <h2 class="section-title">Speed Reflex Challenge</h2>
+        <p style="color:#ccc;">Test your reflexes! Click the target as fast as you can.</p>
+        <div class="game-ui">
+            Score: <span id="score">0</span> | Time: <span id="game-timer">10</span>s
+        </div>
+        <div class="game-container" id="game-area">
+            <div id="target" class="game-target"></div>
+            <button id="start-game-btn" class="cta-btn" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); border: 2px solid #00ffcc; color: #00ffcc; background: transparent;">START GAME</button>
+        </div>
+    </section>
+
+    <!-- OLYMPIC RESULT SECTION (Distinct Styling) -->
+    <section id="winner" class="winner-section">
+        <h2 class="section-title">Olympics Results</h2>
+        
+        <div class="winner-display-card">
+            <p id="winner-status">The event hasn't concluded yet. Check back after April 2nd!</p>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button class="cta-btn" onclick="toggleWinnerPanel()" style="font-size: 0.8rem; padding: 10px 20px; background: #444; border: 1px solid #666;">[Organizer] Announce Winner</button>
+        </div>
+
+        <div class="winner-controls" id="winner-controls">
+            <h3 style="margin-bottom: 15px; color: #FFD700;">Select Winning School</h3>
+            <select id="winner-select">
+                <option value="Sunshine High School">Sunshine High School (Main)</option>
+                <option value="Sunshine DeGold">Sunshine DeGold</option>
+                <option value="Sunshine Silver">Sunshine Silver</option>
+                <option value="Sunshine Diamond">Sunshine Diamond</option>
+            </select>
+            <button class="cta-btn" onclick="announceWinner()" style="background: #FFD700; color: black;">Confirm & Celebrate</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="contact-section">
+        <div class="contact-card">
+            <h4>Contact</h4>
+            <p><a href="mailto:darasimiwilliams806@gmail.com" class="email-link">darasimiwilliams806@gmail.com</a></p>
+            <p>Lekan Salami Sports Complex, Ibadan.</p>
+        </div>
+        <div class="contact-card">
+            <h4>Partnership</h4>
+            <p>Nigeria Olympic Committee (NOC)</p>
+        </div>
+    </section>
+    <footer><p>&copy; 2026 Sunshine High School. All Rights Reserved.</p></footer>
+
+    <!-- Celebration Modal -->
+    <div class="modal" id="celebration-modal">
+        <div class="modal-content">
+            <i class="fas fa-trophy fa-4x" style="margin-bottom: 20px;"></i>
+            <h2>CHAMPIONS!</h2>
+            <p id="winner-name-display" style="font-size: 1.5rem; color: white;">School Name</p>
+            <br>
+            <button class="cta-btn" onclick="closeModal()" style="background: white; color: black;">Close Celebration</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Countdown ---
+        const eventDate = new Date("April 2, 2026 09:00:00").getTime();
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "EVENT STARTED";
+                return;
+            }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }, 1000);
+
+        // --- 2. Game Logic ---
+        const gameArea = document.getElementById('game-area');
+        const target = document.getElementById('target');
+        const startBtn = document.getElementById('start-game-btn');
+        const scoreEl = document.getElementById('score');
+        const timerEl = document.getElementById('game-timer');
+        
+        let score = 0; let timeLeft = 10; let gameInterval; let moveInterval; let isPlaying = false;
+
+        startBtn.addEventListener('click', startGame);
+
+        function startGame() {
+            if(isPlaying) return;
+            isPlaying = true; score = 0; timeLeft = 10;
+            scoreEl.innerText = score; timerEl.innerText = timeLeft;
+            startBtn.style.display = 'none'; target.style.display = 'block';
+            moveTarget();
+            gameInterval = setInterval(() => {
+                timeLeft--; timerEl.innerText = timeLeft;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function moveTarget() {
+            const x = Math.random() * (gameArea.clientWidth - 50);
+            const y = Math.random() * (gameArea.clientHeight - 50);
+            target.style.left = x + 'px'; target.style.top = y + 'px';
+        }
+
+        target.addEventListener('click', () => { score++; scoreEl.innerText = score; moveTarget(); });
+
+        function endGame() {
+            clearInterval(gameInterval); isPlaying = false; target.style.display = 'none';
+            startBtn.style.display = 'block'; startBtn.innerText = `Play Again (Score: ${score})`;
+            // Custom in-game feedback instead of alert
+            startBtn.style.color = "#00ffcc"; 
+        }
+
+        // --- 3. Winner Logic with RESET ---
+        function toggleWinnerPanel() { document.getElementById('winner-controls').classList.toggle('active'); }
+
+        function announceWinner() {
+            const winnerName = document.getElementById('winner-select').value;
+            const modal = document.getElementById('celebration-modal');
+            
+            document.getElementById('winner-name-display').innerText = winnerName;
+            modal.classList.add('active');
+            
+            // Change status to winner
+            document.getElementById('winner-status').innerHTML = `<span style="color:#FFD700; font-weight:bold; font-size:1.5rem;">WINNER: ${winnerName}</span>`;
+            
+            startConfetti();
+            toggleWinnerPanel(); // Hide controls during celebration
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('celebration-modal');
+            modal.classList.remove('active');
+            stopConfetti();
+
+            // --- RESET TO NORMAL STATE ---
+            // This resets the text back to the original "Event hasn't concluded yet"
+            document.getElementById('winner-status').innerText = "The event hasn't concluded yet. Check back after April 2nd!";
+            
+            // Optional: Reset the dropdown selection
+            document.getElementById('winner-select').selectedIndex = 0;
+        }
+
+        // --- 4. Confetti ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = []; let animationId;
+
+        function createParticle() {
+            return { x: Math.random() * canvas.width, y: -10, size: Math.random() * 10 + 5, color: ['#FF6600', '#800080', '#FFFFE0', '#228B22', '#FFD700'][Math.floor(Math.random() * 5)], speedY: Math.random() * 3 + 2, speedX: Math.random() * 2 - 1 };
+        }
+        function startConfetti() { particles = []; for(let i=0; i<150; i++) particles.push(createParticle()); animateConfetti(); }
+        function stopConfetti() { cancelAnimationFrame(animationId); ctx.clearRect(0,0, canvas.width, canvas.height); }
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.y += p.speedY; p.x += p.speedX; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size);
+                if(p.y > canvas.height) particles[index] = createParticle();
+            });
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    </script>
+</body>
+</html>
